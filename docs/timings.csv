@@ -1,4 +1,8 @@
 phase,approach,start_epoch,end_epoch,seconds,note
-code,implementation,1796128841,1796128903,62,wrote validate/rules/app/static then green smoke (C01/C06/C12)
-code,setup,1796128673,1796128841,168,python3 already present; decided stdlib-only stack, created code/ layout
-code,testing,1796128957,1796128958,1,ran shared 13-case suite vs code endpoint: 13/13 PASS, no fixes
+setup,code,1796128673,1796128841,168,python3 present; chose stdlib-only stack; created code/ layout
+implementation,code,1796128841,1796128903,62,wrote validate/rules/app/static; green smoke (C01/C06/C12)
+testing,code,1796128957,1796128958,1,ran shared 13-case suite vs code endpoint: 13/13 PASS; no fixes
+setup,lowcode,1796129048,1796129062,14,npm install -g node-red@4.0.9 (platform not previously installed)
+implementation,lowcode,1796129062,1796129164,102,ported rules to function node + flows.json builder + security settings.js
+testing,lowcode,1796129186,1796129187,1,ran SAME shared 13-case suite vs Node-RED endpoint: 13/13 PASS
+debugging,lowcode,1796129164,1796129186,22,verified crypto-via-globalContext and text/plain body handling; no rule fixes
