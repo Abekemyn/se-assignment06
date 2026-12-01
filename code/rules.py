@@ -17,7 +17,9 @@ def make_reference(name, email, date, time):
     """Deterministic, idempotent reference: same input -> same reference."""
     key = "{}|{}|{}|{}".format(_norm_name(name), (email or "").strip().lower(),
                                (date or "").strip(), (time or "").strip())
-    return "APT-" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:8].upper()
+    # sha1 here is a non-security deterministic identifier (not integrity/passwords);
+    # usedforsecurity=False marks that intent for SAST tools.
+    return "APT-" + hashlib.sha1(key.encode("utf-8"), usedforsecurity=False).hexdigest()[:8].upper()
 
 
 def decide(data):

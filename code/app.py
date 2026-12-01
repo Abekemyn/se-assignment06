@@ -6,6 +6,7 @@ POST /api/appointment   -> JSON decision (200 accepted/rejected; 400 on bad body
 """
 import json
 import os
+import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from rules import decide
@@ -20,6 +21,10 @@ _BAD = {"status": "rejected", "errors": ["bad_request"], "message": "Invalid req
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "a6code/1.0"
+    timeout = 10  # per-connection socket timeout (slow-client / slowloris guard)
+
+    def version_string(self):
+        return self.server_version  # do not leak the Python version
 
     def _send(self, code, obj, ctype="application/json; charset=utf-8"):
         body = obj if isinstance(obj, (bytes, bytearray)) else json.dumps(obj).encode("utf-8")
@@ -47,24 +52,30 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/api/appointment":
             self._send(404, {"error": "not found"})
             return
-        try:
-            length = int(self.headers.get("Content-Length") or 0)
-        except ValueError:
+        cl = self.headers.get("Content-Length") or ""
+        if not re.fullmatch(r"\d+", cl):  # strict: no "+1", "1_0", whitespace, chunked
             self._send(400, _BAD)
             return
+        length = int(cl)
         if length <= 0 or length > MAX_BODY:
             self._send(400, _BAD)
             return
         raw = self.rfile.read(length)
         try:
             data = json.loads(raw.decode("utf-8"))
-        except (ValueError, UnicodeDecodeError):
+        except Exception:  # ValueError, UnicodeDecodeError, RecursionError, ...
             self._send(400, _BAD)
             return
         if not isinstance(data, dict):
             self._send(400, _BAD)
             return
-        self._send(200, decide(data))
+        try:
+            result = decide(data)
+        except Exception:  # never leak a traceback / drop the connection
+            self._send(500, {"status": "rejected", "errors": ["server_error"],
+                             "message": "Internal error."})
+            return
+        self._send(200, result)
 
     def log_message(self, *args):
         pass  # quiet

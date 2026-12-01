@@ -1,0 +1,344 @@
+{
+  "summary": {
+    "base": "https://a6-lowcode.systeam.kz",
+    "total": 24,
+    "pass": 23,
+    "fail": 1
+  },
+  "results": [
+    {
+      "id": "C01",
+      "category": "normal",
+      "desc": "Valid request (happy path)",
+      "expected": {
+        "status": "accepted",
+        "reference": "APT-14CB1DDB"
+      },
+      "http": 200,
+      "got": "status=accepted ref=APT-14CB1DDB",
+      "result": "PASS"
+    },
+    {
+      "id": "C02",
+      "category": "boundary",
+      "desc": "Latest allowed date (+30 days, weekday)",
+      "expected": {
+        "status": "accepted",
+        "reference": "APT-CCE43F14"
+      },
+      "http": 200,
+      "got": "status=accepted ref=APT-CCE43F14",
+      "result": "PASS"
+    },
+    {
+      "id": "C03",
+      "category": "boundary",
+      "desc": "Earliest allowed date (+1 day) and last slot",
+      "expected": {
+        "status": "accepted",
+        "reference": "APT-622D9A1A"
+      },
+      "http": 200,
+      "got": "status=accepted ref=APT-622D9A1A",
+      "result": "PASS"
+    },
+    {
+      "id": "C04",
+      "category": "invalid",
+      "desc": "Date too far (+31 days)",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "date_too_far"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['date_too_far']",
+      "result": "PASS"
+    },
+    {
+      "id": "C05",
+      "category": "invalid",
+      "desc": "Date in the past (weekday)",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "date_past"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['date_past']",
+      "result": "PASS"
+    },
+    {
+      "id": "C06",
+      "category": "invalid",
+      "desc": "Weekend date",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "date_weekend"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['date_weekend']",
+      "result": "PASS"
+    },
+    {
+      "id": "C07",
+      "category": "invalid",
+      "desc": "Invalid email format",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "email_invalid"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['email_invalid']",
+      "result": "PASS"
+    },
+    {
+      "id": "C08",
+      "category": "invalid",
+      "desc": "Time slot outside business hours",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "time_invalid"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['time_invalid']",
+      "result": "PASS"
+    },
+    {
+      "id": "C09",
+      "category": "invalid",
+      "desc": "Injection/XSS attempt in name and reason",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "name_invalid",
+          "reason_invalid_chars"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['name_invalid', 'reason_invalid_chars']",
+      "result": "PASS"
+    },
+    {
+      "id": "C10",
+      "category": "error-messages",
+      "desc": "Multiple violations at once",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "date_weekend",
+          "email_invalid",
+          "name_invalid",
+          "time_invalid"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['date_weekend', 'email_invalid', 'name_invalid', 'time_invalid']",
+      "result": "PASS"
+    },
+    {
+      "id": "C11",
+      "category": "repeated",
+      "desc": "Repeated identical request is idempotent (same reference)",
+      "expected": {
+        "status": "accepted",
+        "reference": "APT-14CB1DDB",
+        "same_reference_as": "C01"
+      },
+      "http": 200,
+      "got": "status=accepted ref=APT-14CB1DDB",
+      "result": "PASS"
+    },
+    {
+      "id": "C12",
+      "category": "failure-handling",
+      "desc": "Non-JSON request body",
+      "expected": {
+        "http_status": 400,
+        "status": "rejected",
+        "errors": [
+          "bad_request"
+        ]
+      },
+      "http": 400,
+      "got": "http=400 status=rejected errors=['bad_request']",
+      "result": "PASS"
+    },
+    {
+      "id": "C13",
+      "category": "robustness",
+      "desc": "Unknown/extra field is ignored",
+      "expected": {
+        "status": "accepted",
+        "reference": "APT-14CB1DDB"
+      },
+      "http": 200,
+      "got": "status=accepted ref=APT-14CB1DDB",
+      "result": "PASS"
+    },
+    {
+      "id": "C14",
+      "category": "invalid",
+      "desc": "Impossible calendar date",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "date_invalid_format"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['date_invalid_format']",
+      "result": "PASS"
+    },
+    {
+      "id": "C15",
+      "category": "invalid",
+      "desc": "Non-canonical date form (F1 regression)",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "date_invalid_format"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['date_invalid_format']",
+      "result": "PASS"
+    },
+    {
+      "id": "C16",
+      "category": "boundary",
+      "desc": "Reason too long (201 chars)",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "reason_too_long"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['reason_too_long']",
+      "result": "PASS"
+    },
+    {
+      "id": "C17",
+      "category": "invalid",
+      "desc": "Wrong-typed reason (F4 regression)",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "reason_invalid_chars"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['reason_invalid_chars']",
+      "result": "PASS"
+    },
+    {
+      "id": "C18",
+      "category": "invalid",
+      "desc": "Non-ASCII email (F7 regression)",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "email_invalid"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['email_invalid']",
+      "result": "PASS"
+    },
+    {
+      "id": "C19",
+      "category": "invalid",
+      "desc": "Punctuation-only name (F6 regression)",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "name_invalid"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['name_invalid']",
+      "result": "PASS"
+    },
+    {
+      "id": "C20",
+      "category": "invalid",
+      "desc": "All required fields missing",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "date_invalid_format",
+          "email_invalid",
+          "name_invalid",
+          "time_invalid"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['date_invalid_format', 'email_invalid', 'name_invalid', 'time_invalid']",
+      "result": "PASS"
+    },
+    {
+      "id": "C21",
+      "category": "boundary",
+      "desc": "Today is not allowed (date_past boundary)",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "date_past"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['date_past']",
+      "result": "PASS"
+    },
+    {
+      "id": "C22",
+      "category": "boundary",
+      "desc": "Sunday is a weekend",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "date_weekend"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['date_weekend']",
+      "result": "PASS"
+    },
+    {
+      "id": "C23",
+      "category": "normal",
+      "desc": "Whitespace-only reason normalizes to null",
+      "expected": {
+        "status": "accepted",
+        "reference": "APT-14CB1DDB"
+      },
+      "http": 200,
+      "got": "status=accepted ref=APT-14CB1DDB",
+      "result": "PASS"
+    },
+    {
+      "id": "C24",
+      "category": "failure-handling",
+      "desc": "Deeply nested JSON (F3 regression)",
+      "expected": {
+        "http_status": 400,
+        "status": "rejected",
+        "errors": [
+          "bad_request"
+        ]
+      },
+      "http": 500,
+      "got": "no/invalid JSON",
+      "result": "FAIL"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "summary": {
-    "base": "http://127.0.0.1:8120",
-    "total": 13,
-    "pass": 13,
+    "base": "https://a6.systeam.kz",
+    "total": 24,
+    "pass": 24,
     "fail": 0
   },
   "results": [
@@ -182,6 +182,162 @@
       },
       "http": 200,
       "got": "status=accepted ref=APT-14CB1DDB",
+      "result": "PASS"
+    },
+    {
+      "id": "C14",
+      "category": "invalid",
+      "desc": "Impossible calendar date",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "date_invalid_format"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['date_invalid_format']",
+      "result": "PASS"
+    },
+    {
+      "id": "C15",
+      "category": "invalid",
+      "desc": "Non-canonical date form (F1 regression)",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "date_invalid_format"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['date_invalid_format']",
+      "result": "PASS"
+    },
+    {
+      "id": "C16",
+      "category": "boundary",
+      "desc": "Reason too long (201 chars)",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "reason_too_long"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['reason_too_long']",
+      "result": "PASS"
+    },
+    {
+      "id": "C17",
+      "category": "invalid",
+      "desc": "Wrong-typed reason (F4 regression)",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "reason_invalid_chars"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['reason_invalid_chars']",
+      "result": "PASS"
+    },
+    {
+      "id": "C18",
+      "category": "invalid",
+      "desc": "Non-ASCII email (F7 regression)",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "email_invalid"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['email_invalid']",
+      "result": "PASS"
+    },
+    {
+      "id": "C19",
+      "category": "invalid",
+      "desc": "Punctuation-only name (F6 regression)",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "name_invalid"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['name_invalid']",
+      "result": "PASS"
+    },
+    {
+      "id": "C20",
+      "category": "invalid",
+      "desc": "All required fields missing",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "date_invalid_format",
+          "email_invalid",
+          "name_invalid",
+          "time_invalid"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['date_invalid_format', 'email_invalid', 'name_invalid', 'time_invalid']",
+      "result": "PASS"
+    },
+    {
+      "id": "C21",
+      "category": "boundary",
+      "desc": "Today is not allowed (date_past boundary)",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "date_past"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['date_past']",
+      "result": "PASS"
+    },
+    {
+      "id": "C22",
+      "category": "boundary",
+      "desc": "Sunday is a weekend",
+      "expected": {
+        "status": "rejected",
+        "errors": [
+          "date_weekend"
+        ]
+      },
+      "http": 200,
+      "got": "status=rejected errors=['date_weekend']",
+      "result": "PASS"
+    },
+    {
+      "id": "C23",
+      "category": "normal",
+      "desc": "Whitespace-only reason normalizes to null",
+      "expected": {
+        "status": "accepted",
+        "reference": "APT-14CB1DDB"
+      },
+      "http": 200,
+      "got": "status=accepted ref=APT-14CB1DDB",
+      "result": "PASS"
+    },
+    {
+      "id": "C24",
+      "category": "failure-handling",
+      "desc": "Deeply nested JSON (F3 regression)",
+      "expected": {
+        "http_status": 400,
+        "status": "rejected",
+        "errors": [
+          "bad_request"
+        ]
+      },
+      "http": 400,
+      "got": "http=400 status=rejected errors=['bad_request']",
       "result": "PASS"
     }
   ]

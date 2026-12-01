@@ -6,3 +6,4 @@ setup,lowcode,1796129048,1796129062,14,npm install -g node-red@4.0.9 (platform n
 implementation,lowcode,1796129062,1796129164,102,ported rules to function node + flows.json builder + security settings.js
 testing,lowcode,1796129186,1796129187,1,ran SAME shared 13-case suite vs Node-RED endpoint: 13/13 PASS
 debugging,lowcode,1796129164,1796129186,22,verified crypto-via-globalContext and text/plain body handling; no rule fixes
+debugging,code,1796129649,1796129770,121,review-driven fixes F1/F2/F3/F4/F5/F6/F7/F8 to code; mirrored F4/F6/F7 to Node-RED function

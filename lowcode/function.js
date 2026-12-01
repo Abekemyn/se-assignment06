@@ -26,16 +26,24 @@ function validateDate(v){
   return errs;
 }
 
+const NAME_LETTER_RE = /[A-Za-zА-Яа-яЁёҚқҒғҰұҮүІіҢңӨөӘәҺһ]/;
+const ASCII_RE = /^[\x00-\x7F]*$/;
+
 function collectErrors(data){
   const errs = [];
   const name = str(data.name).trim();
-  if(name.indexOf('<') >= 0 || name.indexOf('>') >= 0 || !NAME_RE.test(name)) errs.push('name_invalid');
-  if(!EMAIL_RE.test(str(data.email).trim())) errs.push('email_invalid');
+  if(name.indexOf('<') >= 0 || name.indexOf('>') >= 0 || !NAME_RE.test(name) || !NAME_LETTER_RE.test(name)) errs.push('name_invalid');
+  const email = str(data.email).trim();
+  if(email.length > 254 || !ASCII_RE.test(email) || !EMAIL_RE.test(email)) errs.push('email_invalid');
   if(SLOTS.indexOf(str(data.time).trim()) < 0) errs.push('time_invalid');
   if(data.reason !== undefined && data.reason !== null){
-    const r = str(data.reason).trim();
-    if(r.indexOf('<') >= 0 || r.indexOf('>') >= 0) errs.push('reason_invalid_chars');
-    else if(r.length > 200) errs.push('reason_too_long');
+    if(typeof data.reason !== 'string'){
+      errs.push('reason_invalid_chars');
+    } else {
+      const r = data.reason.trim();
+      if(r.indexOf('<') >= 0 || r.indexOf('>') >= 0) errs.push('reason_invalid_chars');
+      else if(r.length > 200) errs.push('reason_too_long');
+    }
   }
   validateDate(data.date).forEach(function(e){ errs.push(e); });
   return Array.from(new Set(errs)).sort();
