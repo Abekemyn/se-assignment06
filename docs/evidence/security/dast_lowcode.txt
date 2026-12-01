@@ -1,0 +1,7 @@
+DAST against https://a6-lowcode.systeam.kz/api/appointment
+- XSS in name                  -> HTTP 200  handled  {"status":"rejected","errors":["name_invalid"],"message":"Request reje
+- XSS in reason                -> HTTP 200  handled  {"status":"rejected","errors":["reason_invalid_chars"],"message":"Requ
+- SQL-ish email                -> HTTP 200  handled  {"status":"rejected","errors":["email_invalid"],"message":"Request rej
+- Path/CRLF in reason          -> HTTP 200  handled  {"status":"accepted","reference":"APT-9D794DCE","appointment":{"name":
+- Oversized body (~20KB name)  -> HTTP 200  handled  {"status":"rejected","errors":["name_invalid"],"message":"Request reje
+- Malformed JSON               -> HTTP 500  CRASH-5xx  Internal Server Error

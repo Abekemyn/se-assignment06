@@ -1,0 +1,7 @@
+DAST against https://a6.systeam.kz/api/appointment
+- XSS in name                  -> HTTP 200  handled  {"status": "rejected", "errors": ["name_invalid"], "message": "Request
+- XSS in reason                -> HTTP 200  handled  {"status": "rejected", "errors": ["reason_invalid_chars"], "message": 
+- SQL-ish email                -> HTTP 200  handled  {"status": "rejected", "errors": ["email_invalid"], "message": "Reques
+- Path/CRLF in reason          -> HTTP 200  handled  {"status": "accepted", "reference": "APT-9D794DCE", "appointment": {"n
+- Oversized body (~20KB name)  -> HTTP 400  handled  {"status": "rejected", "errors": ["bad_request"], "message": "Invalid 
+- Malformed JSON               -> HTTP 400  handled  {"status": "rejected", "errors": ["bad_request"], "message": "Invalid 
