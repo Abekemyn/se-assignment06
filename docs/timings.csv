@@ -1,1 +1,4 @@
 phase,approach,start_epoch,end_epoch,seconds,note
+code,implementation,1796128841,1796128903,62,wrote validate/rules/app/static then green smoke (C01/C06/C12)
+code,setup,1796128673,1796128841,168,python3 already present; decided stdlib-only stack, created code/ layout
+code,testing,1796128957,1796128958,1,ran shared 13-case suite vs code endpoint: 13/13 PASS, no fixes
